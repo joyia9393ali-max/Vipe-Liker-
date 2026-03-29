@@ -1,0 +1,175 @@
+/* Custom styles for Vape Likers */
+:root {
+    --neon-green: #4ade80;
+    --neon-blue: #3b82f6;
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: #050505;
+}
+
+/* Animated Gradient Text */
+.animate-gradient-text {
+    background: linear-gradient(
+        to right,
+        #4ade80,
+        #3b82f6,
+        #a855f7,
+        #4ade80
+    );
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-fill-color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 5s linear infinite;
+}
+
+@keyframes gradient-flow {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+}
+
+/* More refined glassmorphism borders */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1),
+        rgba(255, 255, 255, 0),
+        rgba(255, 255, 255, 0.05)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* 3D Floating Effect */
+.floating-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.floating-3d > * {
+    transform: translateZ(50px);
+}
+
+/* Lifestyle Image Grid Styles */
+.lifestyle-img {
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.lifestyle-img:hover {
+    transform: scale(1.05) translateZ(20px);
+    filter: brightness(1.1) contrast(1.1);
+}
+
+/* Glassmorphism Classes */
+.glass-nav {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Neon Glows */
+.shadow-neon-green {
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.4), 0 0 40px rgba(74, 222, 128, 0.2);
+}
+
+.shadow-neon-green-sm {
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.3);
+}
+
+.shadow-neon-blue {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4), 0 0 40px rgba(59, 130, 246, 0.2);
+}
+
+.shadow-neon-blue-sm {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+/* Radial Gradient background */
+.bg-radial-gradient {
+    background: radial-gradient(circle at center, var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to));
+}
+
+/* 3D Tilt Effect Container */
+.tilt-card-container {
+    perspective: 1000px;
+}
+
+.tilt-card {
+    transition: transform 0.1s ease-out;
+    transform-style: preserve-3d;
+}
+
+.hero-3d-image {
+    transition: transform 0.2s ease-out;
+    transform-style: preserve-3d;
+}
+
+/* Animations */
+@keyframes bounce-subtle {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -10px); }
+}
+
+.animate-bounce-subtle {
+    animation: bounce-subtle 4s ease-in-out infinite;
+}
+
+/* Scroll Animations placeholders */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1a1a1a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #333;
+}

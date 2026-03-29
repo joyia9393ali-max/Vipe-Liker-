@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vape Likers | Modern 3D Vaping Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-black text-white font-['Inter'] overflow-x-hidden">
+    <!-- Background Particles Canvas -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-50"></canvas>
+    
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-[60] px-6 py-4 flex justify-between items-center glass-nav">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-green-400 to-blue-500 flex items-center justify-center shadow-neon-green">
+                <i data-lucide="wind" class="text-black"></i>
+            </div>
+            <span class="text-xl font-bold tracking-tighter">VAPE <span class="text-green-400">LIKERS</span></span>
+        </div>
+        
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex gap-8 font-medium">
+            <a href="#hero" class="hover:text-green-400 transition-colors">Home</a>
+            <a href="#products" class="hover:text-green-400 transition-colors">Products</a>
+            <a href="#features" class="hover:text-green-400 transition-colors">Features</a>
+            <a href="#reviews" class="hover:text-green-400 transition-colors">Reviews</a>
+        </div>
+        
+        <div class="flex items-center gap-4">
+            <button id="cart-btn" class="relative p-2 text-white hover:text-green-400 transition-colors">
+                <i data-lucide="shopping-cart"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 bg-green-500 text-black text-[10px] font-bold rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-white hover:text-green-400 transition-colors">
+                <i data-lucide="menu" id="menu-icon"></i>
+                <i data-lucide="x" id="close-icon" class="hidden"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl translate-x-full transition-transform duration-500 md:hidden flex flex-col items-center justify-center gap-8 text-3xl font-bold">
+        <a href="#hero" class="mobile-nav-link hover:text-green-400 transition-colors">Home</a>
+        <a href="#products" class="mobile-nav-link hover:text-green-400 transition-colors">Products</a>
+        <a href="#features" class="mobile-nav-link hover:text-green-400 transition-colors">Features</a>
+        <a href="#reviews" class="mobile-nav-link hover:text-green-400 transition-colors">Reviews</a>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-[400px] z-[100] bg-black/95 backdrop-blur-2xl translate-x-full transition-transform duration-500 border-l border-white/10 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex justify-between items-center">
+            <h2 class="text-2xl font-bold flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="text-green-400"></i> Your Cart
+            </h2>
+            <button id="close-cart" class="p-2 hover:text-red-400 transition-colors">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Empty Cart State -->
+            <div id="empty-cart-msg" class="h-full flex flex-col items-center justify-center text-center space-y-4 opacity-50">
+                <i data-lucide="shopping-cart" class="w-16 h-16"></i>
+                <p class="text-xl">Your cart is empty</p>
+                <button id="start-shopping" class="text-green-400 font-bold hover:underline">Start Shopping</button>
+            </div>
+        </div>
+        
+        <div class="p-6 border-t border-white/10 space-y-4 bg-zinc-900/50">
+            <div class="flex justify-between text-xl font-bold">
+                <span>Total:</span>
+                <span id="cart-total" class="text-green-400">$0.00</span>
+            </div>
+            <button class="w-full py-4 bg-green-500 text-black font-bold rounded-xl hover:bg-green-400 transition-all shadow-neon-green">
+                Checkout Now
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-12 px-6 overflow-hidden z-10">
+        <div class="absolute inset-0 bg-radial-gradient from-green-500/10 via-transparent to-transparent pointer-events-none"></div>
+        
+        <div class="container mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="hero-content space-y-6 md:space-y-8 text-center md:text-left">
+                <h1 class="text-5xl sm:text-6xl md:text-8xl font-bold leading-tight tracking-tight">
+                    Elevate Your <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">Vaping Vibe</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 max-w-lg mx-auto md:mx-0">
+                    Premium devices, artisanal flavors, and the smoothest clouds. Experience the next generation of vaping technology.
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                    <a href="#products" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-green-500 to-green-600 text-black font-bold rounded-xl shadow-neon-green hover:scale-105 transition-transform flex items-center justify-center gap-2">
+                        Buy Now <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#products" class="w-full sm:w-auto px-8 py-4 bg-white/5 border border-white/10 backdrop-blur-md text-white font-bold rounded-xl hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+                        View Products <i data-lucide="eye" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center items-center mt-8 md:mt-0">
+                <!-- Smoke Image Container (High Impact) -->
+                <div id="hero-image-container" class="relative w-full max-w-[320px] sm:max-w-md aspect-[3/4] group">
+                    <!-- Glow effect behind -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-green-500/30 to-blue-500/30 blur-[80px] rounded-full animate-pulse"></div>
+                    
+                    <!-- Main Image Container -->
+                    <div class="relative w-full h-full rounded-[2.5rem] overflow-hidden transform-gpu hero-3d-image shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 bg-zinc-900">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1000&auto=format&fit=crop" 
+                             alt="Smoke Art Portrait" 
+                             class="w-full h-full object-cover object-center scale-105 group-hover:scale-110 transition-transform duration-700">
+                        
+                        <!-- Premium Overlays -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80"></div>
+                        <div class="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-[2.5rem]"></div>
+                        
+                        <!-- Content Overlay -->
+                        <div class="absolute bottom-8 left-8 right-8 space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                                <p class="text-[10px] font-bold text-green-400 tracking-[0.2em] uppercase">Elite Experience</p>
+                            </div>
+                            <h3 class="text-2xl font-bold tracking-tight">Premium Vapor Art</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 md:py-24 px-6 relative">
+        <div class="container mx-auto">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Why Vape Likers?</h2>
+                <div class="h-1 w-24 bg-green-400 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Glass Feature Card -->
+                <div class="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-4 hover:border-green-400/50 transition-colors">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-green-500/10 flex items-center justify-center text-green-400 mb-4 md:mb-6">
+                        <i data-lucide="zap" class="w-6 h-6 md:w-8 md:h-8"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold">Fast Delivery</h3>
+                    <p class="text-sm md:text-base text-gray-400">Same-day delivery within the city and 48h express shipping nationwide.</p>
+                </div>
+                
+                <div class="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-4 hover:border-blue-400/50 transition-colors">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-blue-500/10 flex items-center justify-center text-blue-400 mb-4 md:mb-6">
+                        <i data-lucide="shield-check" class="w-6 h-6 md:w-8 md:h-8"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold">100% Authentic</h3>
+                    <p class="text-sm md:text-base text-gray-400">All our products are sourced directly from official manufacturers.</p>
+                </div>
+                
+                <div class="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-4 hover:border-green-400/50 transition-colors sm:col-span-2 md:col-span-1">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-green-500/10 flex items-center justify-center text-green-400 mb-4 md:mb-6">
+                        <i data-lucide="heart" class="w-6 h-6 md:w-8 md:h-8"></i>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold">Curated Selection</h3>
+                    <p class="text-sm md:text-base text-gray-400">We only stock the best-performing and safest devices on the market.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section (3D Tilt Cards) -->
+    <section id="products" class="py-16 md:py-24 px-6 bg-white/[0.02]">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 md:mb-16 text-center md:text-left">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-bold mb-4">Popular Mods</h2>
+                    <p class="text-gray-400">Our best-selling devices this month</p>
+                </div>
+                <button class="mt-6 md:mt-0 text-green-400 hover:underline font-bold">See all products</button>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product Tilt Card -->
+                <div class="tilt-card-container group">
+                    <div class="tilt-card glass-card p-6 rounded-3xl border border-white/5 relative overflow-hidden h-[380px] md:h-[400px] flex flex-col bg-zinc-900/50">
+                        <div class="absolute top-4 right-4 bg-green-500 text-black text-[10px] font-bold px-3 py-1 rounded-full z-10 tracking-widest">PREMIUM</div>
+                        <div class="flex-grow flex items-center justify-center mb-6">
+                            <img src="https://images.unsplash.com/photo-1527137342181-19aab11a8ee1?auto=format&fit=crop&q=80&w=600" 
+                                 alt="Red Revenger X" class="w-32 md:w-40 h-auto object-contain transform group-hover:scale-110 transition-transform duration-500 product-img">
+                        </div>
+                        <div class="space-y-2 relative z-10">
+                            <h4 class="text-lg font-bold text-white product-name">Red Revenger X</h4>
+                            <p class="text-green-400 font-bold text-xl product-price">$89.99</p>
+                            <button class="w-full py-3 bg-white/10 hover:bg-green-500 hover:text-black rounded-xl transition-all font-bold add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tilt-card-container group">
+                    <div class="tilt-card glass-card p-6 rounded-3xl border border-white/5 relative overflow-hidden h-[380px] md:h-[400px] flex flex-col bg-zinc-900/50">
+                        <div class="flex-grow flex items-center justify-center mb-6">
+                            <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?auto=format&fit=crop&q=80&w=600" 
+                                 alt="Aegis Legend 2" class="w-32 md:w-40 h-auto object-contain transform group-hover:scale-110 transition-transform duration-500 product-img">
+                        </div>
+                        <div class="space-y-2 relative z-10">
+                            <h4 class="text-lg font-bold text-white product-name">Aegis Legend 2</h4>
+                            <p class="text-green-400 font-bold text-xl product-price">$54.99</p>
+                            <button class="w-full py-3 bg-white/10 hover:bg-green-500 hover:text-black rounded-xl transition-all font-bold add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tilt-card-container group">
+                    <div class="tilt-card glass-card p-6 rounded-3xl border border-white/5 relative overflow-hidden h-[380px] md:h-[400px] flex flex-col bg-zinc-900/50">
+                        <div class="flex-grow flex items-center justify-center mb-6">
+                            <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&q=80&w=600" 
+                                 alt="Vaporesso Gen S" class="w-32 md:w-40 h-auto object-contain transform group-hover:scale-110 transition-transform duration-500 product-img">
+                        </div>
+                        <div class="space-y-2 relative z-10">
+                            <h4 class="text-lg font-bold text-white product-name">Vaporesso Gen S</h4>
+                            <p class="text-green-400 font-bold text-xl product-price">$29.99</p>
+                            <button class="w-full py-3 bg-white/10 hover:bg-green-500 hover:text-black rounded-xl transition-all font-bold add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tilt-card-container group">
+                    <div class="tilt-card glass-card p-6 rounded-3xl border border-white/5 relative overflow-hidden h-[380px] md:h-[400px] flex flex-col bg-zinc-900/50">
+                        <div class="flex-grow flex items-center justify-center mb-6">
+                            <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&q=80&w=600" 
+                                 alt="Drag S Pro" class="w-32 md:w-40 h-auto object-contain transform group-hover:scale-110 transition-transform duration-500 product-img">
+                        </div>
+                        <div class="space-y-2 relative z-10">
+                            <h4 class="text-lg font-bold text-white product-name">Drag S Pro</h4>
+                            <p class="text-green-400 font-bold text-xl product-price">$74.99</p>
+                            <button class="w-full py-3 bg-white/10 hover:bg-green-500 hover:text-black rounded-xl transition-all font-bold add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifestyle / Smoker Photos Section -->
+    <section id="lifestyle" class="py-16 md:py-24 px-6 relative overflow-hidden bg-black">
+        <div class="container mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div class="space-y-6 md:space-y-8 order-2 md:order-1 text-center md:text-left">
+                    <h2 class="text-4xl sm:text-5xl md:text-7xl font-bold leading-tight">
+                        Live the <br>
+                        <span class="animate-gradient-text">Vape Lifestyle</span>
+                    </h2>
+                    <p class="text-lg md:text-xl text-gray-400 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                        It's more than just clouds. It's about flavor, community, and the freedom to enjoy your moments anywhere. Our curated collection is designed for those who value style as much as substance.
+                    </p>
+                    <div class="flex items-center justify-center md:justify-start gap-6">
+                        <div class="flex -space-x-4">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=100&auto=format&fit=crop" alt="User 1" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-black">
+                            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=100&auto=format&fit=crop" alt="User 2" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-black">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="User 3" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-black">
+                        </div>
+                        <span class="text-xs md:text-sm font-medium text-gray-300">+50k Active Community</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 order-1 md:order-2">
+                    <div class="space-y-4 pt-8 md:pt-12">
+                        <div class="glass-card rounded-2xl md:rounded-3xl overflow-hidden lifestyle-img floating-3d bg-zinc-900 h-48 md:h-64 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1528666320500-f6556f85949d?auto=format&fit=crop&q=80&w=600" alt="Smoker 1" class="w-full h-full object-cover">
+                        </div>
+                        <div class="glass-card rounded-2xl md:rounded-3xl overflow-hidden lifestyle-img floating-3d bg-zinc-900 h-64 md:h-80 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?auto=format&fit=crop&q=80&w=600" alt="Smoker 2" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-2xl md:rounded-3xl overflow-hidden lifestyle-img floating-3d bg-zinc-900 h-64 md:h-80 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=600" alt="Smoker 3" class="w-full h-full object-cover">
+                        </div>
+                        <div class="glass-card rounded-2xl md:rounded-3xl overflow-hidden lifestyle-img floating-3d bg-zinc-900 h-48 md:h-64 shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?auto=format&fit=crop&q=80&w=600" alt="Smoker 4" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 md:py-24 px-6 bg-white/[0.01]">
+        <div class="container mx-auto">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Vape Culture</h2>
+                <div class="h-1 w-24 bg-blue-400 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                 <div class="glass-card rounded-xl md:rounded-2xl overflow-hidden gallery-item floating-3d aspect-square bg-zinc-900">
+                     <img src="https://images.unsplash.com/photo-1528666320500-f6556f85949d?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover">
+                 </div>
+                 <div class="glass-card rounded-xl md:rounded-2xl overflow-hidden gallery-item floating-3d aspect-square bg-zinc-900">
+                     <img src="https://images.unsplash.com/photo-1531259683007-016a7b328a32?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover">
+                 </div>
+                 <div class="glass-card rounded-xl md:rounded-2xl overflow-hidden gallery-item floating-3d aspect-square bg-zinc-900">
+                     <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover">
+                 </div>
+                 <div class="glass-card rounded-xl md:rounded-2xl overflow-hidden gallery-item floating-3d aspect-square bg-zinc-900">
+                     <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover">
+                 </div>
+                 <div class="glass-card rounded-xl md:rounded-2xl overflow-hidden gallery-item floating-3d aspect-square bg-zinc-900">
+                     <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover">
+                 </div>
+                 <div class="glass-card rounded-xl md:rounded-2xl overflow-hidden gallery-item floating-3d aspect-square bg-zinc-900">
+                     <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=400&auto=format&fit=crop" class="w-full h-full object-cover">
+                 </div>
+             </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-16 md:py-24 px-6 relative overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-blue-500/10 blur-[100px] rounded-full"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-green-500/10 blur-[100px] rounded-full"></div>
+        
+        <div class="container mx-auto">
+            <div class="text-center mb-12 md:mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">What Vapers Say</h2>
+                <p class="text-gray-400">Join over 10,000+ happy customers</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Glass Review Card -->
+                <div class="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-6 relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-green-500/5 blur-2xl group-hover:bg-green-500/10 transition-colors"></div>
+                    <div class="flex gap-1 text-green-400">
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-base md:text-lg italic text-gray-300">"The 3D effects on the site are cool, but the service is even better. My mod arrived in 24 hours!"</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-green-400 object-cover">
+                        <div>
+                            <p class="font-bold text-sm md:text-base">John Doe</p>
+                            <p class="text-xs md:text-sm text-gray-500">Verified Vaper</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-6 relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 blur-2xl group-hover:bg-blue-500/10 transition-colors"></div>
+                    <div class="flex gap-1 text-green-400">
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-base md:text-lg italic text-gray-300">"Best prices for premium e-liquids. The glassmorphism design makes shopping feel like a luxury experience."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=100&auto=format&fit=crop" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-blue-400 object-cover">
+                        <div>
+                            <p class="font-bold text-sm md:text-base">Sarah Adams</p>
+                            <p class="text-xs md:text-sm text-gray-500">Cloud Chaser</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-3xl border border-white/10 space-y-6 relative group overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-green-500/5 blur-2xl group-hover:bg-green-500/10 transition-colors"></div>
+                    <div class="flex gap-1 text-green-400">
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 md:w-5 md:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-base md:text-lg italic text-gray-300">"Finally a vape shop that cares about quality. Their curated selection is unmatched."</p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-green-400 object-cover">
+                        <div>
+                            <p class="font-bold text-sm md:text-base">Mike Ross</p>
+                            <p class="text-xs md:text-sm text-gray-500">Tech Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Contact Bar -->
+    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex gap-3 md:gap-4 px-4 md:px-6 py-3 md:py-4 glass-nav rounded-full border border-white/20 shadow-neon-blue animate-bounce-subtle w-[90%] sm:w-auto justify-center">
+        <a href="tel:123456789" class="flex items-center gap-2 px-4 md:px-6 py-2 bg-blue-500 text-white rounded-full font-bold hover:scale-105 transition-all shadow-neon-blue-sm text-sm md:text-base">
+            <i data-lucide="phone" class="w-4 h-4 md:w-5 md:h-5"></i> <span>Call</span>
+        </a>
+        <a href="https://wa.me/123456789" class="flex items-center gap-2 px-4 md:px-6 py-2 bg-green-500 text-black rounded-full font-bold hover:scale-105 transition-all shadow-neon-green-sm text-sm md:text-base">
+            <i data-lucide="message-circle" class="w-4 h-4 md:w-5 md:h-5"></i> <span>WhatsApp</span>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/10 mb-20 md:mb-0">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-green-400 to-blue-500 flex items-center justify-center">
+                    <i data-lucide="wind" class="text-black w-4 h-4"></i>
+                </div>
+                <span class="text-lg font-bold">VAPE LIKERS</span>
+            </div>
+            <div class="text-gray-500 text-sm max-w-xs md:max-w-none">
+                © 2024 Vape Likers. All rights reserved. Premium quality guaranteed.
+            </div>
+            <div class="flex gap-6 md:gap-4">
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="facebook"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white"><i data-lucide="twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
